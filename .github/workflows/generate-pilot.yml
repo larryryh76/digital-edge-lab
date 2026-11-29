@@ -460,7 +460,7 @@ jobs:
         if: success()
         run: |
           set -euo pipefail
-          python scripts/qa_delivery_media.py output/delivery/*.mp4 output/delivery/*.srt | tee output/delivery/audio-caption-qa.json
+          python scripts/qa_delivery_media.py output/delivery/*.mp4 output/delivery/*.srt output/delivery/*.txt output/delivery/*.wav | tee output/delivery/audio-caption-qa.json
 
       - name: Inspect final delivery artifact
         if: success()
