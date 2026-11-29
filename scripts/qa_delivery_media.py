@@ -75,12 +75,13 @@ def normalized_words(text: str):
     return re.findall(r"[A-Za-z0-9\'’-]+", text.lower())
 
 def main():
-    if len(sys.argv) not in (3, 4):
-        print("usage: qa_delivery_media.py FINAL.mp4 FINAL.srt [NARRATION.txt]", file=sys.stderr)
+    if len(sys.argv) not in (3, 4, 5):
+        print("usage: qa_delivery_media.py FINAL.mp4 FINAL.srt [NARRATION.txt] [NARRATION.wav]", file=sys.stderr)
         return 2
 
     mp4, srt = map(Path, sys.argv[1:3])
-    narration_path = Path(sys.argv[3]) if len(sys.argv) == 4 else mp4.parent / "narration.txt"
+    narration_path = Path(sys.argv[3]) if len(sys.argv) >= 4 else mp4.parent / "narration.txt"
+    narration_audio_path = Path(sys.argv[4]) if len(sys.argv) == 5 else None
     data = probe(mp4)
     streams = data.get("streams", [])
     audio = [s for s in streams if s.get("codec_type") == "audio"]
@@ -125,6 +126,30 @@ def main():
 
     narration_word_count = None
     caption_word_count = sum(len(normalized_words(text)) for _, _, text in cues)
+    narration_audio_report = None
+    if narration_audio_path is not None:
+        wav_probe = probe(narration_audio_path)
+        wav_streams = [s for s in wav_probe.get("streams", []) if s.get("codec_type") == "audio"]
+        if len(wav_streams) != 1:
+            raise SystemExit(f"expected exactly one narration WAV audio stream, found {len(wav_streams)}")
+        wav_duration = float(wav_probe.get("format", {}).get("duration") or 0)
+        if wav_duration <= 0:
+            raise SystemExit("narration WAV duration missing")
+        wav_first, wav_last, wav_gap, wav_packets = audio_packet_bounds(narration_audio_path)
+        if wav_first > 0.05:
+            raise SystemExit(f"narration WAV starts late: {wav_first:.3f}s")
+        if wav_gap > 0.05:
+            raise SystemExit(f"narration WAV packet gap too large: {wav_gap:.3f}s")
+        if wav_last < wav_duration - 0.05:
+            raise SystemExit(f"narration WAV packets end early: last={wav_last:.3f}s duration={wav_duration:.3f}s")
+        narration_audio_report = {
+            "duration_seconds": round(wav_duration, 3),
+            "first_packet_seconds": round(wav_first, 3),
+            "last_packet_end_seconds": round(wav_last, 3),
+            "packet_count": wav_packets,
+            "max_packet_gap_seconds": round(wav_gap, 3),
+        }
+
     if narration_path.exists():
         narration_words = normalized_words(narration_path.read_text(encoding="utf-8"))
         caption_words = normalized_words(" ".join(text for _, _, text in cues))
@@ -147,6 +172,7 @@ def main():
         "caption_word_count": caption_word_count,
         "narration_word_count": narration_word_count,
         "caption_text_matches_narration": narration_word_count is None or narration_word_count == caption_word_count,
+        "narration_audio": narration_audio_report,
     }
     print(json.dumps(report, indent=2))
     return 0
