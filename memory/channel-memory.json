@@ -132,11 +132,6 @@
   "analytics": [],
   "recent_topics": [
     {
-      "title": "How a Giant AI Model Fits in Your Pocket",
-      "topic": "Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
-      "created_at_utc": "2026-10-28T14:17:33.622619+00:00"
-    },
-    {
       "title": "How Big AI Can Fit on Your Phone",
       "topic": "Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
       "created_at_utc": "2026-10-28T16:03:41.494772+00:00"
@@ -280,10 +275,14 @@
       "title": "How Big AI Can Fit on Your Phone",
       "topic": "Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
       "created_at_utc": "2026-11-28T18:13:59.038690+00:00"
+    },
+    {
+      "title": "Why Fast AI Models Recompute Math",
+      "topic": "GPU Memory Bandwidth Bottlenecks and FlashAttention Tiling",
+      "created_at_utc": "2026-11-29T07:37:42.880666+00:00"
     }
   ],
   "running_context": [
-    "Episode: How Big AI Can Fit on Your Phone — Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
     "Episode: How Big AI Can Fit on Your Phone — Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
     "Episode: Why Modern AI Doesn't Run Out of Memory in Long Chats — Grouped-Query Attention (GQA) for Efficient LLM Inference",
     "Episode: Why Massive AI Models Run Unreasonably Fast — Mixture of Experts (MoE) Sparse Gating in Large Language Models",
@@ -302,7 +301,8 @@
     "Episode: Why Databases Don't Use Binary Trees — B-Tree Indexing and Database Storage Architecture",
     "Episode: Why Collaborative Apps Never Lock You Out — Conflict-Free Replicated Data Types (CRDTs) in Real-Time Collaboration",
     "Episode: Why Removing One Server Can Wipe Out Your Entire App — Consistent Hashing in Distributed Caching Architecture",
-    "Episode: How Big AI Can Fit on Your Phone — Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware"
+    "Episode: How Big AI Can Fit on Your Phone — Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
+    "Episode: Why Fast AI Models Recompute Math — GPU Memory Bandwidth Bottlenecks and FlashAttention Tiling"
   ],
   "migrated_at": "2026-10-28T14:10:14.679341+00:00",
   "updated_at": "2026-10-28T14:10:14.679317+00:00",
