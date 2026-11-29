@@ -994,14 +994,25 @@ def act_flow(ctx):
 
 
 def act_sweep(ctx):
-    beam = ctx.add(ctx.studio.box("sweep_beam", (-1.7, -0.75, 1.62), (0.05, 0.05, 2.3),
+    # Sweep must travel far enough in the encoded 720x1280 output to satisfy
+    # the real-pixel motion floor, and it must keep moving through the shot
+    # instead of easing into a frozen tail.
+    beam = ctx.add(ctx.studio.box("sweep_beam", (-2.8, -0.75, 1.62), (0.05, 0.05, 2.3),
                                   ctx.mats["accent"], 0.0), part=None)
-    key(beam, "location", ctx.start, (-1.7, -0.75, 1.62))
-    key(beam, "location", ctx.mid, (0, -0.75, 1.62))
-    key(beam, "location", ctx.end, (1.7, -0.75, 1.62))
+    checkpoints = (
+        (ctx.start, (-2.8, -0.75, 1.62), 0.0),
+        (ctx.start + int((ctx.end - ctx.start) * 0.24), (-1.45, -0.75, 1.78), 8.0),
+        (ctx.start + int((ctx.end - ctx.start) * 0.50), (0.0, -0.75, 1.50), -10.0),
+        (ctx.start + int((ctx.end - ctx.start) * 0.76), (1.45, -0.75, 1.78), 12.0),
+        (ctx.end, (2.8, -0.75, 1.62), 18.0),
+    )
+    for frame, location, angle in checkpoints:
+        key(beam, "location", frame, location)
+        key(beam, "rotation_euler", frame, (0, math.radians(angle), math.radians(angle * 0.35)))
     hero = ctx.mover
     key(hero, "rotation_euler", ctx.start, (0, 0, 0))
-    key(hero, "rotation_euler", ctx.end, (0, 0, math.radians(28)))
+    key(hero, "rotation_euler", ctx.mid, (0, 0, math.radians(18)))
+    key(hero, "rotation_euler", ctx.end, (0, 0, math.radians(42)))
     ctx.mover = beam
 
 
