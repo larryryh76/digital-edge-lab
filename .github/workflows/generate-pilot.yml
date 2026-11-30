@@ -391,10 +391,8 @@ jobs:
             # Pull requests stay deterministic and fast. Main pushes use Gemini's hosted
             # male voice when the key exists; dispatch/nightly can also use generated mode.
             case "${GITHUB_EVENT_NAME}" in
-              workflow_dispatch|schedule) requested=generated ;;
-              push)
-                if [ -n "${GEMINI_API_KEY:-}" ]; then requested=generated; else requested=offline; fi
-                ;;
+              workflow_dispatch) requested=generated ;;
+              schedule|push) requested=offline ;;
               *) requested=offline ;;
             esac
           fi
