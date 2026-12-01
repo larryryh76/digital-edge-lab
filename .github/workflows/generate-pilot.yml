@@ -386,15 +386,13 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           REQUESTED_MODE: ${{ github.event.inputs.mode }}
         run: |
-          requested="${REQUESTED_MODE:-}"
-          if [ -z "$requested" ]; then
-            # Pull requests stay deterministic and fast. Main pushes use Gemini's hosted
-            # male voice when the key exists; dispatch/nightly can also use generated mode.
-            case "${GITHUB_EVENT_NAME}" in
-              workflow_dispatch) requested=generated ;;
-              schedule|push) requested=offline ;;
-              *) requested=offline ;;
-            esac
+          # Only workflow_dispatch is allowed to select a hosted/generated mode.
+          # Push and scheduled production must remain deterministic and zero-budget,
+          # even if an unexpected event payload exposes an inputs.mode value.
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            requested="${REQUESTED_MODE:-generated}"
+          else
+            requested=offline
           fi
           if [ "$requested" = "auto" ]; then
             if [ -n "${GEMINI_API_KEY:-}" ]; then requested=generated; else requested=offline; fi
