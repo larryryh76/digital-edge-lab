@@ -326,6 +326,13 @@ def synthesize(episode, work_dir, *, client=None, tts_model=None, offline=False)
         "timing_method": "single continuous TTS request; scene windows estimated from word proportions",
         "word_count": len(full_text.split()),
         "seconds_per_word": round(rate, 4),
+        "continuous_track": {
+            "single_tts_request": True,
+            "single_wav_output": True,
+            "per_beat_audio_concatenation": False,
+            "beat_window_count": len(windows),
+            "audio_duration_seconds": round(total_audio, 3),
+        },
     }
     return wav, windows, report
 
