@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "generated = Gemini script + voice; offline = checked-in plan + local voice"
+        description: "offline = checked-in plan + local voice; generated = explicit hosted mode"
         type: choice
-        default: generated
+        default: offline
         options:
           - generated
           - offline
