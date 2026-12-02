@@ -134,11 +134,6 @@
     {
       "title": "How Big AI Can Fit on Your Phone",
       "topic": "Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
-      "created_at_utc": "2026-11-17T19:10:54.801115+00:00"
-    },
-    {
-      "title": "How Big AI Can Fit on Your Phone",
-      "topic": "Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
       "created_at_utc": "2026-11-18T09:00:05.427058+00:00"
     },
     {
@@ -280,10 +275,14 @@
       "title": "How Big AI Can Fit on Your Phone",
       "topic": "Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
       "created_at_utc": "2026-12-02T07:35:03.281188+00:00"
+    },
+    {
+      "title": "How Big AI Can Fit on Your Phone",
+      "topic": "Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
+      "created_at_utc": "2026-12-02T09:18:20.223540+00:00"
     }
   ],
   "running_context": [
-    "Episode: How Big AI Can Fit on Your Phone — Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
     "Episode: Why AI Doesn't Re-Read Your Prompts — Prompt Caching and KV Cache Reuse in Large Language Models",
     "Episode: Why Deep Neural Networks Used to Collapse — Residual Connections and Vanishing Gradients in Deep Learning",
     "Episode: How Web Browsers Spot Bad URLs Instantly — Bloom Filters in Web Browsers and Database Engines",
@@ -298,6 +297,7 @@
     "Episode: Why Fast AI Models Recompute Math — GPU Memory Bandwidth Bottlenecks and FlashAttention Tiling",
     "Episode: Why You Don't Need Supercomputers to Fine-Tune AI — Low-Rank Adaptation (LoRA) for Parameter-Efficient LLM Fine-Tuning",
     "Episode: Why AI Servers Waste Half Their Memory — PagedAttention and KV Cache Virtual Memory in LLM Serving",
+    "Episode: How Big AI Can Fit on Your Phone — Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
     "Episode: How Big AI Can Fit on Your Phone — Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
     "Episode: How Big AI Can Fit on Your Phone — Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
     "Episode: How Big AI Can Fit on Your Phone — Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
