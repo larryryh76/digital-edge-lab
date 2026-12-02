@@ -1,9 +1,10 @@
 """Narration synthesis with real audio-duration scene timing.
 
-Timing is derived from measured audio, never from character counts: each
-narrative beat is synthesised separately, measured with ffprobe, padded to its
-own scene duration, and concatenated. The scene timeline therefore *is* the
-audio timeline, so narration, captions and animation share one clock.
+The episode narration is synthesized as one continuous track and measured with
+ffprobe. Beat windows are derived from the measured whole-track duration using
+word proportions; audio is never split or concatenated per beat. The scene
+timeline therefore shares one clock with the continuous narration track, captions,
+and animation.
 
 `--offline` uses the locally cached Kokoro neural voice when its model and voice
 pack are available. eSpeak is retained only as a deterministic diagnostic fallback;
