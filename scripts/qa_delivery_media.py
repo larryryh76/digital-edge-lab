@@ -148,6 +148,9 @@ def main():
             "last_packet_end_seconds": round(wav_last, 3),
             "packet_count": wav_packets,
             "max_packet_gap_seconds": round(wav_gap, 3),
+            "codec_name": wav_streams[0].get("codec_name"),
+            "sample_rate_hz": int(wav_streams[0].get("sample_rate") or 0),
+            "channels": int(wav_streams[0].get("channels") or 0),
         }
 
     if narration_path.exists():
