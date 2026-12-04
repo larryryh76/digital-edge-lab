@@ -54,6 +54,8 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("video",type=Path)
     ap.add_argument("--captions",type=Path)
+    ap.add_argument("--run-report",type=Path,help="Optional JSON run report used to classify the render engine")
+    ap.add_argument("--require-neural",action="store_true",help="Fail unless the run report identifies a neural video engine")
     ap.add_argument("--out",type=Path,default=Path("artifact-inspection"))
     args=ap.parse_args()
     meta=probe(args.video)
@@ -64,10 +66,21 @@ def main():
     count=frame_metrics(args.video,args.out)
     issues=detect_media_issues(args.video)
     captions_ok=bool(args.captions and args.captions.exists() and args.captions.stat().st_size>0)
+    run_report={}
+    if args.run_report and args.run_report.exists():
+        run_report=json.loads(args.run_report.read_text(encoding="utf-8"))
+    engine=str(run_report.get("video_engine") or run_report.get("engine") or run_report.get("renderer") or "").lower()
+    neural_markers=("cogvideo","wan","ltx","hunyuan","text-to-video","diffusion","neural")
+    is_neural=any(marker in engine for marker in neural_markers)
+    if args.require_neural and not is_neural:
+        raise SystemExit(f"neural engine required for promotion; observed engine={engine or 'unknown'}")
     report={"video":str(args.video),"metadata":meta,"representative_frames":count,
             "captions_sidecar_present":captions_ok,
             "black_intervals":issues["blackdetect"],"frozen_intervals":issues["freezedetect"],
             "black_or_frozen_clear":not issues["blackdetect"] and not issues["freezedetect"],
+            "engine_label":engine or "unknown",
+            "neural_engine_detected":is_neural,
+            "promotion_status":"neural-candidate" if is_neural else "fallback-not-production-ready",
             "intended_subject_motion":"requires visual review of extracted frames"}
     (args.out/"artifact-inspection.json").write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,indent=2))
