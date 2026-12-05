@@ -470,6 +470,42 @@ jobs:
             --out output/delivery/artifact-inspection \
             | tee output/delivery/artifact-inspection/artifact-inspection.stdout.json
 
+      - name: Upload non-production fallback for inspection
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: digital-edge-lab-fallback
+          path: |
+            output/delivery/*.mp4
+            output/delivery/*.srt
+            output/delivery/*.wav
+            output/delivery/*.txt
+            output/delivery/audio-caption-qa.json
+            output/delivery/artifact-inspection/**
+            output/delivery/contact-sheet.jpg
+            output/delivery/scene-review/**
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: Enforce neural production promotion gate
+        if: success()
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("output/delivery/artifact-inspection/artifact-inspection.json").read_text())
+          status = report.get("promotion_status")
+          engine = report.get("engine_label")
+          neural = report.get("neural_engine_detected")
+          print({"promotion_status": status, "engine_label": engine, "neural_engine_detected": neural})
+          if status != "production-ready" or not neural:
+              raise SystemExit(
+                  "Production upload blocked: the artifact is not a verified neural render. "
+                  f"promotion_status={status!r}, engine_label={engine!r}, neural_engine_detected={neural!r}"
+              )
+          PY
+
       - name: Upload verified delivery
         if: success()
         uses: actions/upload-artifact@v4
