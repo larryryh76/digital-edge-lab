@@ -62,7 +62,7 @@ def main():
  (OUT/"motion_qa.json").write_text(json.dumps(qa,indent=2))
  print("MOTION_QA:",json.dumps(qa),flush=True)
  if frozen: raise RuntimeError(f"Motion QA rejected generated video: {frozen}")
- meta={"model":model,"prompt":PROMPT,"resolution":"480x832 native portrait","seconds":5.0,
+ meta={"video_engine":"Wan 2.1 T2V-1.3B","license":"Apache-2.0","model":model,"prompt":PROMPT,"resolution":"480x832 native portrait","seconds":5.0,
        "frames":81,"fps":16,"inference_steps":20,"gpu":gpu,
        "elapsed_seconds":round(time.time()-START,2),"status":"experiment_only",
        "qa":qa,"notes":"Manual visual inspection of the full clip is required before any production integration."}
