@@ -76,9 +76,12 @@ def main():
     if frozen:
         raise RuntimeError(f"Motion QA rejected clip: {frozen}")
     meta = {
+        "video_engine": "CogVideoX-2B",
+        "license": "Apache-2.0",
         "model": model, "prompt": PROMPT, "seconds": 6.0, "frames": 49, "fps": 8,
         "inference_steps": 20, "seed": 4242, "gpu": torch.cuda.get_device_name(0),
         "elapsed_seconds": round(time.time()-START,2), "status": "experiment_only",
+        "audio_status": "video_only_neural_test_no_narration_attached",
         "notes": "Must be manually inspected for coherent subject motion, frame stability, and composition before production integration."
     }
     (OUT/"experiment_metadata.json").write_text(json.dumps(meta,indent=2),encoding="utf-8")
