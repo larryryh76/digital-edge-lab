@@ -67,6 +67,7 @@ class PipelineContractTests(unittest.TestCase):
         self.assertIn("run-report.json", PIPELINE)
         self.assertIn("contact-sheet.jpg", PIPELINE)
         self.assertIn("delivery", PIPELINE)
+        self.assertIn("--run-report output/delivery/run-report.json", (ROOT / ".github" / "workflows" / "generate-pilot.yml").read_text(encoding="utf-8"))
 
     def test_diagnostics_directory_is_preserved(self):
         # The workflow writes output/diagnostics/run-context.txt before the run;
