@@ -467,6 +467,7 @@ jobs:
           python scripts/inspect_delivery_artifact.py \
             output/delivery/*.mp4 \
             --captions output/delivery/*.srt \
+            --run-report output/delivery/run-report.json \
             --out output/delivery/artifact-inspection \
             | tee output/delivery/artifact-inspection/artifact-inspection.stdout.json
 
