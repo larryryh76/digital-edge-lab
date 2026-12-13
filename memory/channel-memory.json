@@ -134,11 +134,6 @@
     {
       "title": "How Big AI Can Fit on Your Phone",
       "topic": "Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
-      "created_at_utc": "2026-11-25T20:05:30.967982+00:00"
-    },
-    {
-      "title": "How Big AI Can Fit on Your Phone",
-      "topic": "Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
       "created_at_utc": "2026-11-26T08:21:52.942867+00:00"
     },
     {
@@ -280,10 +275,15 @@
       "title": "How Big AI Can Fit on Your Phone",
       "topic": "Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
       "created_at_utc": "2026-12-12T03:16:09.240883+00:00"
+    },
+    {
+      "title": "How Big AI Can Fit on Your Phone",
+      "topic": "Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
+      "created_at_utc": "2026-12-13T02:03:48.753903+00:00"
     }
   ],
   "running_context": [
-    "Episode: Why AI Servers Waste Half Their Memory — PagedAttention and KV Cache Virtual Memory in LLM Serving",
+    "Episode: How Big AI Can Fit on Your Phone — Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
     "Episode: How Big AI Can Fit on Your Phone — Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
     "Episode: How Big AI Can Fit on Your Phone — Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
     "Episode: How Big AI Can Fit on Your Phone — Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
