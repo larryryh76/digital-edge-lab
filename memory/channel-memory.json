@@ -132,11 +132,6 @@
   "analytics": [],
   "recent_topics": [
     {
-      "title": "Why Removing One Server Can Wipe Out Your Entire App",
-      "topic": "Consistent Hashing in Distributed Caching Architecture",
-      "created_at_utc": "2026-11-28T07:26:47.127463+00:00"
-    },
-    {
       "title": "How Big AI Can Fit on Your Phone",
       "topic": "Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
       "created_at_utc": "2026-11-28T18:13:59.038690+00:00"
@@ -280,6 +275,11 @@
       "title": "How Big AI Can Fit on Your Phone",
       "topic": "Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
       "created_at_utc": "2026-12-18T16:15:40.846395+00:00"
+    },
+    {
+      "title": "How Big AI Can Fit on Your Phone",
+      "topic": "Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
+      "created_at_utc": "2026-12-19T15:51:07.530986+00:00"
     }
   ],
   "running_context": [
