@@ -132,11 +132,6 @@
   "analytics": [],
   "recent_topics": [
     {
-      "title": "How Big AI Can Fit on Your Phone",
-      "topic": "Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
-      "created_at_utc": "2026-11-28T18:13:59.038690+00:00"
-    },
-    {
       "title": "Why Fast AI Models Recompute Math",
       "topic": "GPU Memory Bandwidth Bottlenecks and FlashAttention Tiling",
       "created_at_utc": "2026-11-29T07:37:42.880666+00:00"
@@ -280,6 +275,11 @@
       "title": "How Big AI Can Fit on Your Phone",
       "topic": "Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
       "created_at_utc": "2026-12-19T15:51:07.530986+00:00"
+    },
+    {
+      "title": "How Big AI Can Fit on Your Phone",
+      "topic": "Neural network quantization from 16-bit weights to 4-bit integers on mobile hardware",
+      "created_at_utc": "2026-12-20T15:47:14.186413+00:00"
     }
   ],
   "running_context": [
